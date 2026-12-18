@@ -1,0 +1,18 @@
+[project]
+name = "same-diff-backend"
+version = "0.1.0"
+description = "Same Diff FastAPI evaluation backend"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.168.3",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

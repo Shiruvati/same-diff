@@ -1,0 +1,63 @@
+{
+  "repeats_per_condition": 20,
+  "events": {
+    "migration_before_change": 0,
+    "migration_shared": 20,
+    "migration_isolated": 0,
+    "migration_serial": 0,
+    "migration_guarded": 0,
+    "queue_before_change": 0,
+    "queue_rollback": 20,
+    "queue_drain": 0
+  },
+  "first_trace": {
+    "migration_before_change": {
+      "versions_read": [1, 1],
+      "actions": ["skipped", "skipped"],
+      "versions_after": [1, 1],
+      "indexes_seen": [0, 0]
+    },
+    "migration_shared": {
+      "versions_read": [1, 1],
+      "actions": ["committed", "index deliveries_due_by_queue already exists"],
+      "versions_after": [2, 2],
+      "indexes_seen": [1, 1]
+    },
+    "migration_isolated": {
+      "versions_read": [1, 1],
+      "actions": ["committed", "committed"],
+      "versions_after": [2, 2],
+      "indexes_seen": [1, 1]
+    },
+    "migration_serial": {
+      "versions_read": [1, 2],
+      "actions": ["committed", "skipped"],
+      "versions_after": [2, 2],
+      "indexes_seen": [1, 1]
+    },
+    "migration_guarded": {
+      "versions_read": [1, 1],
+      "actions": ["committed", "committed"],
+      "versions_after": [2, 2],
+      "indexes_seen": [1, 1]
+    },
+    "queue_before_change": {
+      "producer": "reports",
+      "workers": ["reports"],
+      "pending": [],
+      "delivered": 1
+    },
+    "queue_rollback": {
+      "producer": "report-dispatch",
+      "workers": ["reports"],
+      "pending": ["report-dispatch"],
+      "delivered": 0
+    },
+    "queue_drain": {
+      "producer": "report-dispatch",
+      "workers": ["reports", "report-dispatch"],
+      "pending": [],
+      "delivered": 1
+    }
+  }
+}
